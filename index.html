@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm tra trực tuyến</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="hs-khung">
+  <div class="hs-dau">
+    <h1>📝 Kiểm tra trực tuyến</h1>
+    <div class="mo nho-chu" id="dong-phu">Nhập mã phòng thi giáo viên ghi trên bảng</div>
+  </div>
+
+  <!-- 1. Nhập mã phòng -->
+  <div class="the" id="b-ma">
+    <form id="f-ma" autocomplete="off">
+      <label for="o-ma" style="text-align:center">Mã phòng thi</label>
+      <input id="o-ma" class="o-ma" type="text" inputmode="numeric" maxlength="6" placeholder="______">
+      <div style="text-align:center;margin-top:12px"><button class="chinh" type="submit">Vào phòng</button></div>
+    </form>
+    <div id="loi-ma"></div>
+  </div>
+
+  <!-- 2. Chọn tên -->
+  <div class="the an" id="b-ten">
+    <div class="hang">
+      <div class="gian"><b id="t-de"></b><div class="mo nho-chu" id="t-tt"></div></div>
+      <button class="nho" id="n-doi-ma">Đổi mã phòng</button>
+    </div>
+    <div id="loi-ten"></div>
+    <input type="text" id="o-tim" placeholder="Gõ tên để tìm (không cần dấu)…" style="margin-top:12px">
+    <div class="ds-ten" id="ds-ten"></div>
+  </div>
+
+  <!-- 3. Làm bài -->
+  <div class="an" id="b-bai">
+    <div id="tb-gv"></div>
+    <div class="the">
+      <div class="hang">
+        <div class="gian"><b id="t-ten"></b> · <span class="mo" id="t-so-cau"></span></div>
+        <div class="dem" id="dem">--</div>
+      </div>
+      <div class="thanh-tg" id="thanh"><div id="thanh-day" style="width:100%"></div></div>
+      <div class="cau-hoi" id="cau-hoi"></div>
+      <div class="pa" id="pa"></div>
+      <div class="hang" style="margin-top:18px">
+        <div class="gian mo nho-chu" id="tt-mang">Chọn đáp án rồi bấm “Câu tiếp”. Hết giờ, máy tự chuyển câu (giữ đáp án đang chọn).</div>
+        <button class="chinh" id="n-tiep" style="font-size:18px;padding:10px 22px">Câu tiếp →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Kết quả -->
+  <div class="the an" id="b-xong">
+    <div class="ket-qua" id="kq"></div>
+  </div>
+</div>
+
+<div class="man an" id="hop-xn">
+  <div class="hop">
+    <h3 id="xn-ten"></h3>
+    <div id="xn-nd"></div>
+    <div class="cuoi">
+      <button id="xn-huy">Không phải em</button>
+      <button class="xanh" id="xn-ok">Bắt đầu làm bài</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/chung.js"></script>
+<script src="js/hs.js"></script>
+</body>
+</html>

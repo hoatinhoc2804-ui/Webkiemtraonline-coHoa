@@ -1,0 +1,7 @@
+# Không đưa đề có đáp án hay danh sách học sinh lên GitHub (kho công khai)
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.csv
+node_modules/

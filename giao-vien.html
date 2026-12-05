@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giáo viên – Kiểm tra trực tuyến</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧑‍🏫</text></svg>">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- Đăng nhập -->
+<div id="man-dn" class="dn-khung an">
+  <div class="the">
+    <h2 style="margin-top:0">🧑‍🏫 Giáo viên đăng nhập</h2>
+    <button class="nut-ngoai" id="dn-google">Đăng nhập bằng Google (Gmail)</button>
+    <button class="nut-ngoai" id="dn-github">Đăng nhập bằng GitHub</button>
+    <div class="vach">— hoặc dùng email và mật khẩu —</div>
+    <form id="f-dn">
+      <label for="dn-email">Email</label>
+      <input type="email" id="dn-email" required autocomplete="username">
+      <label for="dn-mk">Mật khẩu (ít nhất 6 kí tự)</label>
+      <input type="password" id="dn-mk" required minlength="6" autocomplete="current-password">
+      <div class="hang" style="margin-top:14px">
+        <button class="chinh gian" type="submit">Đăng nhập</button>
+        <button type="button" id="dn-dk">Đăng kí mới</button>
+      </div>
+    </form>
+    <div id="dn-loi"></div>
+    <p class="mo nho-chu">Học sinh không cần đăng nhập: vào <a href="./">trang làm bài</a> và nhập mã phòng.</p>
+  </div>
+</div>
+
+<!-- Chờ duyệt -->
+<div id="man-cho" class="dn-khung an">
+  <div class="the">
+    <h2 style="margin-top:0">⏳ Đang chờ duyệt</h2>
+    <p>Tài khoản <b id="cho-email"></b> đã đăng kí. Hãy nhờ giáo viên quản trị duyệt, rồi tải lại trang.</p>
+    <div class="hang"><button class="chinh" onclick="location.reload()">Tải lại</button><button id="cho-thoat">Đăng xuất</button></div>
+  </div>
+</div>
+
+<!-- Ứng dụng -->
+<div id="man-app" class="an">
+  <div class="gv-dau">
+    <span class="ten-app">📝 Kiểm tra trực tuyến</span>
+    <div class="the-tab" id="the-tab">
+      <button data-tab="phong" class="dang">Phòng thi</button>
+      <button data-tab="de">Đề / câu hỏi</button>
+      <button data-tab="lop">Lớp học</button>
+      <button data-tab="gv" id="tab-gv" class="an">Giáo viên</button>
+    </div>
+    <span class="mo nho-chu" id="ten-gv"></span>
+    <button class="nho" id="n-thoat">Đăng xuất</button>
+  </div>
+  <div class="gv-than">
+    <section id="tab-phong"></section>
+    <section id="tab-de" class="an"></section>
+    <section id="tab-lop" class="an"></section>
+    <section id="tab-gv-nd" class="an"></section>
+  </div>
+</div>
+
+<div id="hop-chung"></div>
+<input type="file" id="chon-word" accept=".docx" class="an">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/chung.js"></script>
+<script src="js/tep.js"></script>
+<script src="js/gv.js"></script>
+</body>
+</html>
