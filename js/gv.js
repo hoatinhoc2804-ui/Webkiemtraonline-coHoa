@@ -29,6 +29,13 @@
   function diaChiVe() { return location.href.split('#')[0].split('?')[0]; }
   $('dn-google').onclick = function () { sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: diaChiVe() } }).then(function (r) { if (r.error) baoDn(r.error.message); }); };
   $('dn-github').onclick = function () { sb.auth.signInWithOAuth({ provider: 'github', options: { redirectTo: diaChiVe() } }).then(function (r) { if (r.error) baoDn(r.error.message); }); };
+  // Chỉ hiện nút Google / GitHub khi đã bật trong Supabase (chưa bật mà bấm sẽ ra trang lỗi)
+  fetch(C.SUPABASE_URL + '/auth/v1/settings', { headers: { apikey: C.SUPABASE_KEY } })
+    .then(function (r) { return r.json(); })
+    .then(function (s) {
+      ['google', 'github'].forEach(function (k) { if (s.external && s.external[k] === false) $('dn-' + k).classList.add('an'); });
+      if (s.external && !s.external.google && !s.external.github) document.querySelector('#man-dn .vach').classList.add('an');
+    }).catch(function () {});
   function baoDn(m, tot) { $('dn-loi').innerHTML = m ? '<div class="' + (tot ? 'bao' : 'loi') + '">' + esc(m) + '</div>' : ''; }
   $('f-dn').addEventListener('submit', function (e) {
     e.preventDefault(); baoDn('');
@@ -48,7 +55,7 @@
   function thoat() { sb.auth.signOut().then(function () { location.reload(); }); }
   $('n-thoat').onclick = thoat; $('cho-thoat').onclick = thoat;
 
-  var daVao = null;
+  var daVao;   // undefined: lần đầu chưa đăng nhập (uid = null) vẫn phải hiện màn đăng nhập
   sb.auth.onAuthStateChange(function (ev, ss) {
     var uid = ss && ss.user ? ss.user.id : null;
     if (uid === daVao) return;
